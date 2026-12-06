@@ -6,7 +6,7 @@ import { expireUnpaidOrders } from './modules/orders/orders.service.js';
 import { confirmPayment } from './modules/payments/payments.service.js';
 
 const app = createApp();
-const server = app.listen(env.PORT, () => logger.info(`API listening on http://localhost:${env.PORT}`));
+const server = app.listen(env.PORT, env.HOST, () => logger.info(`API listening on http://${env.HOST}:${env.PORT}`));
 
 // Release stock held by unpaid orders whose payment window has passed.
 const sweep = async () => {
@@ -31,3 +31,7 @@ const shutdown = (signal: string) => {
 };
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));
+// Windows has no POSIX signals; PM2 (shutdown_with_message) asks the process to stop with a message instead.
+process.on('message', (msg) => {
+  if (msg === 'shutdown') shutdown('shutdown message');
+});

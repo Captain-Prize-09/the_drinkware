@@ -1,0 +1,8 @@
+# Keep LF everywhere so files are identical on Windows and Linux.
+# (Prisma checks migration files by checksum; a CRLF conversion would make them look edited.)
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

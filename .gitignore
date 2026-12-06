@@ -11,3 +11,4 @@ frontend/test-results/
 .DS_Store
 *.tsbuildinfo
 frontend/playwright-report/
+ops/windows/backup.config.psd1

@@ -13,7 +13,7 @@ export default defineConfig({
   reporter: [['list']],
   use: { baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:5173', trace: 'off' },
   webServer: [
-    { command: 'npm run dev -w backend', cwd: '..', url: 'http://localhost:4000/api/health', reuseExistingServer: true, timeout: 60_000 },
+    { command: 'npm run dev -w backend', cwd: '..', url: 'http://127.0.0.1:4000/api/health', reuseExistingServer: true, timeout: 60_000 },
     { command: 'npm run dev', url: 'http://localhost:5173', reuseExistingServer: true, timeout: 60_000 },
   ],
 });

@@ -16,7 +16,7 @@ The repository `the_drinkware` was empty (no commits, no files). Nothing was ove
         ▼
  Nginx ──► serves frontend/dist (static) and /uploads (static, product images)
    │
-   └──► proxy /api ──► Node.js + Express (TypeScript)  ── PM2 or systemd
+   └──► proxy /api ──► Node.js + Express (TypeScript)  ── PM2 (Windows service), 127.0.0.1 only
                           │  Prisma ORM (parameterised SQL, transactions)
                           ▼
                        PostgreSQL 14+
@@ -63,7 +63,7 @@ the_drinkware/
 ├── docs/
 │   ├── ARCHITECTURE.md       # this file
 │   ├── API.md                # endpoint reference
-│   ├── DEPLOYMENT.md         # physical-server guide
+│   ├── DEPLOYMENT.md         # Windows server guide (PM2, Nginx, backups)
 │   └── PROGRESS.md           # development progress log
 ├── backend/
 │   ├── prisma/  schema.prisma, migrations/, seed.ts, seed-data/
@@ -218,8 +218,8 @@ Dev: vite 7, typescript, vitest, @testing-library/react, jsdom, @playwright/test
 
 * Paystack secret + public keys (test keys for staging, live keys for production).
 * SMTP host/port/user/password and the "from" address.
-* For deployment: server OS and version, domain name, public IP / network setup (NAT, router
-  port-forwarding, dynamic DNS?), whether PM2 or systemd is preferred, backup destination.
+* For deployment (answered): Windows server, PM2, manual install, backups to a private GitHub
+  repository. Still open: exact Windows Server version, domain name, public IP / network setup.
 
 ## 11. Frontend design system
 

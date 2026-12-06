@@ -9,6 +9,8 @@ const bool = z
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
+  // Loopback only by default: Nginx is the public entry point, so the API port is never exposed.
+  HOST: z.string().default('127.0.0.1'),
   APP_URL: z.string().url().default('http://localhost:5173'),
   CORS_ORIGINS: z.string().default('http://localhost:5173'),
   TRUST_PROXY: bool,

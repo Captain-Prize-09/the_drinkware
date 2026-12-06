@@ -10,7 +10,7 @@ stock, orders, marketing and delivery fees.
 | Backend | Node.js, Express, TypeScript, Zod, REST, cookie sessions with CSRF protection |
 | Database | PostgreSQL with Prisma (migrations, transactions, check constraints) |
 | Payments | Paystack: server-side initialise and verify, signed webhooks, idempotent processing |
-| Hosting | Your own Linux server: Nginx, PM2 or systemd, Let's Encrypt (see `docs/DEPLOYMENT.md`) |
+| Hosting | Your own Windows server: Nginx for Windows, PM2 (as a Windows service), win-acme for HTTPS, encrypted backups to a private GitHub repository (see `docs/DEPLOYMENT.md`) |
 
 ## Documentation
 
