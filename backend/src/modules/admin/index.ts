@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import { requireAuth } from '../../middleware/auth.js';
+import { adminDashboardRouter } from './dashboard.routes.js';
+import { adminProductsRouter } from './products.routes.js';
+import { adminInventoryRouter } from './inventory.routes.js';
+import { adminCustomersRouter, adminOrdersRouter } from './orders.routes.js';
+import { adminMarketingRouter } from './marketing.routes.js';
+import { adminDeliveryRouter } from './delivery.routes.js';
+import { adminStaffRouter } from './staff.routes.js';
+import { forbidden } from '../../utils/httpError.js';
+
+export const adminRouter = Router();
+adminRouter.use(requireAuth, (req, _res, next) => (req.user!.role === 'CUSTOMER' ? next(forbidden()) : next()));
+adminRouter.use('/', adminDashboardRouter);
+adminRouter.use('/catalog', adminProductsRouter);
+adminRouter.use('/inventory', adminInventoryRouter);
+adminRouter.use('/orders', adminOrdersRouter);
+adminRouter.use('/customers', adminCustomersRouter);
+adminRouter.use('/marketing', adminMarketingRouter);
+adminRouter.use('/delivery', adminDeliveryRouter);
+adminRouter.use('/staff', adminStaffRouter);
