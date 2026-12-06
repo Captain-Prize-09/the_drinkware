@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/instrument-sans';
+
+/* ── Design tokens ── */
+@theme {
+  --color-rice: #F7F4EE;      /* page background */
+  --color-cream: #EDE5D6;     /* panels, image grounds */
+  --color-cream-deep: #E2D7C3;
+  --color-ink: #262320;       /* primary text */
+  --color-ink-soft: #5C5650;  /* secondary text */
+  --color-ink-mute: #8C857D;  /* tertiary text */
+  --color-line: #DDD4C5;      /* borders */
+  --color-zobo: #A3195B;      /* brand accent (hibiscus) */
+  --color-zobo-deep: #7E1146;
+  --color-zobo-tint: #F6E1EA;
+  --color-sage: #DCE7D9;
+  --color-lilac: #E6E0F2;
+  --color-butter: #F6EBC8;
+  --color-sky: #DCEAF2;
+  --color-ok: #2F6B45;
+  --color-ok-tint: #E1EEDF;
+  --color-warn: #8A5A00;
+  --color-warn-tint: #F8ECCB;
+  --color-bad: #B42318;
+  --color-bad-tint: #FBE4E1;
+
+  --font-display: 'Unbounded Variable', 'Arial Black', sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-rice text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.02em; line-height: 1.12; }
+  :focus-visible { outline: 2px solid var(--color-zobo); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-zobo-tint); }
+  input, select, textarea { font: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8; }
+  .text-display-xl { @apply font-display text-[2.1rem] leading-[1.05] font-semibold sm:text-5xl lg:text-[4.1rem]; }
+  .text-display-lg { @apply font-display text-2xl font-semibold sm:text-3xl; }
+  .text-display-md { @apply font-display text-lg font-semibold sm:text-xl; }
+  .link { @apply underline decoration-line underline-offset-4 hover:decoration-ink; }
+  /* The time-marker scale: the brand's signature device, borrowed from the bottles. */
+  .measure {
+    background-image: repeating-linear-gradient(to bottom, var(--color-ink) 0 1.5px, transparent 1.5px 100%);
+    background-size: 10px 22px;
+    background-repeat: repeat-y;
+  }
+}

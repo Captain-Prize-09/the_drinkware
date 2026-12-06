@@ -212,7 +212,7 @@ Dev: typescript, tsx, vitest, supertest.
 
 Frontend: react 19, react-dom, react-router 7, axios, lucide-react, tailwindcss 4
 (+ @tailwindcss/vite), @fontsource-variable fonts (self-hosted — no Google Fonts calls).
-Dev: vite 6, typescript, vitest, @testing-library/react, jsdom.
+Dev: vite 7, typescript, vitest, @testing-library/react, jsdom, @playwright/test (E2E).
 
 ## 10. Credentials and settings needed from the owner
 
@@ -220,3 +220,25 @@ Dev: vite 6, typescript, vitest, @testing-library/react, jsdom.
 * SMTP host/port/user/password and the "from" address.
 * For deployment: server OS and version, domain name, public IP / network setup (NAT, router
   port-forwarding, dynamic DNS?), whether PM2 or systemd is preferred, backup destination.
+
+## 11. Frontend design system
+
+| Token | Value | Use |
+|---|---|---|
+| rice | `#F7F4EE` | Page background |
+| cream | `#EDE5D6` | Panels, image wells |
+| ink | `#262320` | Text, secondary buttons |
+| zobo (hibiscus) | `#A3195B` | Primary actions, sale prices, progress |
+| sage / lilac / butter / sky | `#DCE7D9` / `#E6E0F2` / `#F6EBC8` / `#DCEAF2` | Pastel highlights for categories and status badges |
+
+* **Type:** Unbounded (display) and Instrument Sans (body), self-hosted through Fontsource. No requests go to font CDNs.
+* **Signature device:** the time-marker ruler from motivational bottles. It is the hourly fill gauge in the hero and the small tick marks beside section headings.
+* **Shape:** 4px radius for images and inputs, 8px for buttons and panels.
+* **Mobile first:** every page is laid out for a 360–390px phone first. Admin tables collapse to stacked rows on phones.
+* **Accessibility:** visible focus rings, a skip link, labelled form fields with inline errors, `aria-current` on navigation and order progress, and a hidden data table behind the revenue chart for screen readers.
+
+## 12. Testing
+
+* **Backend:** Vitest and Supertest against a real PostgreSQL test database (`*_test`). Global setup runs `prisma migrate deploy` (never a reset), and each suite truncates its tables. Covers auth, catalogue filters, cart, coupons, checkout, concurrent oversell protection, Paystack webhook signature and replay, expiry, admin permissions and the order state machine.
+* **Frontend:** Vitest and Testing Library for formatting, redirect safety and key components.
+* **E2E:** Playwright against the running app: browsing and filtering, guest checkout, payment-return handling, registration with admin lockout, and admin navigation.

@@ -128,7 +128,7 @@ export async function cancelUnpaidOrder(tx: Tx, orderId: string, note: string, a
   return true;
 }
 
-export const trackUrl = (orderNumber: string) => `${env.APP_URL}/account/orders/${orderNumber}`;
+export const trackUrl = (orderNumber: string) => `${env.APP_URL}/order/${orderNumber}`;
 
 /** Staff status change with transition validation, stock handling and history. */
 export async function changeStatus(

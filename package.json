@@ -10,5 +10,5 @@
     "db:migrate": "npm run db:migrate -w backend",
     "db:seed": "npm run db:seed -w backend"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=20.19" }
 }

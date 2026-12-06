@@ -9,3 +9,5 @@ backend/uploads/*
 !backend/uploads/.gitkeep
 frontend/test-results/
 .DS_Store
+*.tsbuildinfo
+frontend/playwright-report/

@@ -1,0 +1,56 @@
+# Development progress log
+
+## Phase status
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1. Architecture | Architecture, folder structure, database design, API design, milestones, dependencies | Done (`ARCHITECTURE.md`, `API.md`) |
+| 2. Storefront | Design system, header and navigation, homepage, shop listing with filters and sorting, product page, bundles, wishlist, cart, checkout, payment return, order tracking | Done |
+| 3. Accounts | Register, login, logout, email verification, password reset, profile, addresses, order history, guest checkout | Done |
+| 4. Orders and payments | Cart, coupons, delivery zones, stock reservation, order state machine, Paystack initialise, verify and webhook, expiry sweep | Done (live payments need keys) |
+| 5. Admin | Overview, products, variants, images, categories, inventory, orders, customers, coupons, bundles, banners, merchandising, testimonials, reviews, newsletter, delivery config, reports with CSV export, staff and roles | Done |
+| 6. Quality and deployment | Backend integration tests, frontend unit tests, E2E tests, deployment guide | Done. Deploying needs your server details |
+
+## Log
+
+**2026-12-06**
+* Backend: database schema and initial migration (including CHECK constraints, case-insensitive unique email and coupon code, trigram search index), seed data, all public, account, checkout, payment and admin APIs. 35 integration tests against real PostgreSQL, covering a concurrent-checkout oversell test, webhook signature and replay, and payment expiry.
+* Frontend: storefront, account area and admin dashboard. Admin code is split into its own bundle, so shoppers don't download it.
+* Order emails now link to `/order/<number>`. That page works for signed-in customers and for guests (with the checkout token or the order email).
+* Fixed: newer Chromium returns a Promise from `window.scrollTo`, and a scroll effect that returned it crashed the app. Fixed duplicate React and Vite installs. Status labels now match between API and UI.
+* Tests: backend 35, frontend unit 11, Playwright E2E 5 (browse and filter, guest checkout to a pending order, unknown payment reference, register and admin lockout, admin navigation). All passing.
+
+## Incomplete or external integrations
+
+| Item | State | What's needed |
+|---|---|---|
+| Paystack live payments | Code complete. Tested with a fake gateway in tests; no real transaction run here | Paystack test keys first, then live keys. Save the webhook URL in the Paystack dashboard |
+| Email delivery | Code complete. Without SMTP, emails are logged and stored as SKIPPED | SMTP host, port, user, password and from-address |
+| Image storage | Local disk driver in use. The storage interface is ready for an S3-compatible driver | Only if you later want object storage: bucket, endpoint and keys, plus a small driver class |
+| Referral programme | Codes, referral links, referral records and "qualified on first paid order" tracking are built. **Rewards are not paid out yet** | Decide the reward (credit, coupon or cash) and its rules |
+| Contact details and social links | Read from `frontend/.env`; hidden when empty | Support email, WhatsApp number, Instagram, TikTok and X URLs |
+| Product photography | Seed uses generated illustrations | Real photos uploaded through Admin → Products |
+| Campuses and delivery fees | 8 sample universities with sample fees | Your real campuses, hostels, fees and delivery times (Admin → Delivery) |
+| Refund money movement | Admin records refunds and restocks; the money goes back through the Paystack dashboard | Optional later: refunds through the Paystack Refund API |
+| Production deployment | Generic guide written | Server OS and version, domain, public IP and network (router, NAT, ISP), PM2 or systemd, backup destination |
+
+## Credentials and settings the owner must provide
+
+| Setting | Where it goes |
+|---|---|
+| `PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY` | `backend/.env` (server only) |
+| Paystack webhook URL `https://<DOMAIN>/api/v1/payments/paystack/webhook` | Paystack dashboard |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | `backend/.env` |
+| Database password | `backend/.env` → `DATABASE_URL` |
+| First admin password | `SEED_ADMIN_PASSWORD` when seeding; change it after the first sign-in |
+| Domain and public IP | DNS, Nginx, `APP_URL`, `CORS_ORIGINS`, `UPLOAD_PUBLIC_URL` |
+| Support email, WhatsApp, social URLs | `frontend/.env` (public values only) |
+
+None of these are in the repository. `.env` files are git-ignored. The frontend holds no secrets.
+
+## Known limitations / next steps
+
+* Search uses PostgreSQL trigram matching. That is fine for hundreds of products; revisit at thousands.
+* The main storefront bundle is about 140 KB gzipped. Route-level splitting for the storefront would trim it further.
+* There is no automated off-site backup yet; `DEPLOYMENT.md` includes a cron template.
+* A security pass is worth repeating once the real Paystack and SMTP accounts are connected.
