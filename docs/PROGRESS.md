@@ -21,6 +21,10 @@
 * Tests: backend 35, frontend unit 11, Playwright E2E 5 (browse and filter, guest checkout to a pending order, unknown payment reference, register and admin lockout, admin navigation). All passing.
 * Deployment target confirmed: Windows server, PM2, manual install, backups to GitHub. The API now binds to `127.0.0.1` (`HOST`) and stops cleanly on PM2's Windows shutdown message. Added `ecosystem.config.cjs`, `.gitattributes` (keeps migration files byte-identical across Windows checkouts), and `ops/windows/` backup, restore and password scripts (7-Zip AES-256 encrypted database dumps). `DEPLOYMENT.md` rewritten for Windows: PostgreSQL, PM2 via pm2-installer, Nginx via WinSW, firewall, win-acme and backups.
 
+**2026-12-07**
+* Added five small Lottie animations (empty bag, empty wishlist, page not found, payment confirmed, waiting for the bank), recoloured to the brand palette. The player loads only on those pages, and reduced-motion users see a still frame. Sources and licences are in `docs/CREDITS.md`.
+* The user plans to move hosting from Windows to an Ubuntu server; the deployment guide still describes Windows until the Ubuntu version is confirmed.
+
 ## Incomplete or external integrations
 
 | Item | State | What's needed |

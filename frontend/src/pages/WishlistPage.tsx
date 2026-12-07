@@ -18,7 +18,7 @@ export default function WishlistPage() {
       <h1 className="text-display-lg">Wishlist</h1>
       <div className="mt-8">
         {!visible ? <Spinner /> : visible.length === 0 ? (
-          <EmptyState title="Nothing saved yet" body="Tap the heart on any product to save it for later." action={<ButtonLink to="/shop">Browse the shop</ButtonLink>} />
+          <EmptyState animation="empty-wishlist" title="Nothing saved yet" body="Tap the heart on any product to save it for later." action={<ButtonLink to="/shop">Browse the shop</ButtonLink>} />
         ) : <ProductGrid products={visible} />}
       </div>
     </div>

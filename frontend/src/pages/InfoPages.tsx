@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { deliveryApi } from '../services/store';
 import type { University } from '../types';
 import { ButtonLink } from '../components/ui/Button';
+import { Animation } from '../components/ui/Animation';
 
 export function DeliveryPage() {
   const [universities, setUniversities] = useState<University[]>([]);
@@ -47,7 +48,8 @@ export function ContactPage() {
 
 export function NotFoundPage() {
   return (
-    <div className="container-page py-24 text-center">
+    <div className="container-page py-16 text-center sm:py-20">
+      <Animation name="not-found" loop className="mb-6 h-40 w-56" />
       <h1 className="text-display-lg">This page is empty</h1>
       <p className="mt-3 text-ink-soft">The link may be old, or the product may have sold out for good.</p>
       <div className="mt-8 flex justify-center gap-3">

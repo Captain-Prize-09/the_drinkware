@@ -36,7 +36,7 @@ export default function CartPage() {
     <div className="container-page pt-8">
       <h1 className="text-display-lg">Your bag</h1>
       {cart.items.length === 0 ? (
-        <div className="mt-8"><EmptyState title="Your bag is empty" body="Find a bottle or cup you love and it will show up here." action={<ButtonLink to="/shop">Start shopping</ButtonLink>} /></div>
+        <div className="mt-8"><EmptyState animation="empty-bag" title="Your bag is empty" body="Find a bottle or cup you love and it will show up here." action={<ButtonLink to="/shop">Start shopping</ButtonLink>} /></div>
       ) : (
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_360px]">
           <div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Check, Info, LoaderCircle, TriangleAlert } from 'lucide-react';
+import { Animation, type AnimationName } from './Animation';
 
 type Tone = 'info' | 'success' | 'warning' | 'error';
 const toneClass: Record<Tone, string> = {
@@ -31,9 +32,10 @@ export function Spinner({ label = 'Loading' }: { label?: string }) {
   );
 }
 
-export function EmptyState({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
+export function EmptyState({ title, body, action, animation }: { title: string; body?: string; action?: ReactNode; animation?: AnimationName }) {
   return (
-    <div className="rounded-sm border border-dashed border-line px-6 py-14 text-center">
+    <div className={`rounded-sm border border-dashed border-line px-6 text-center ${animation ? 'py-10' : 'py-14'}`}>
+      {animation && <Animation name={animation} className="mb-4 h-32 w-32" />}
       <p className="font-display text-lg font-semibold">{title}</p>
       {body && <p className="mx-auto mt-2 max-w-md text-ink-soft">{body}</p>}
       {action && <div className="mt-6 flex justify-center">{action}</div>}
